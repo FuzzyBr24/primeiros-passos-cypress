@@ -1,3 +1,4 @@
+import userData from '../fixtures/user-data.json' //importando os dados do arquivo json para o teste
 describe('orange HMR Test', () => {
 
   const selectorlist = {
@@ -5,16 +6,17 @@ describe('orange HMR Test', () => {
     passwordfield: '[name="password"]',
     loginbutton: '.oxd-button',
     wrongcrendialalert: '.oxd-alert',
-    secriontitletopbar: '.oxd-topbar-header-title'
+    secriontitletopbar: '.oxd-topbar-header-title',
+    dashboardgrid:'.orangehrm-dashboard-grid'
   
   }
-  it('login - success', () => {
+    it('login - success', () => {
     cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-    cy.get(selectorlist.usernamefield).type('Admin')
-    cy.get(selectorlist.passwordfield).type('admin123')
+    cy.get(selectorlist.usernamefield).type(userData.userSuccess.username)
+    cy.get(selectorlist.passwordfield).type(userData.userSuccess.password)
     cy.get(selectorlist.loginbutton).click()
     cy.location('pathname').should('equal','/web/index.php/dashboard/index')
-    cy.get(selectorlist.secriontitletopbar).contains('Dashboard')
+    cy.get(selectorlist.dashboardgrid)
 
   })
   it ('login - failed', () => {
