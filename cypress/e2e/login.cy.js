@@ -11,7 +11,7 @@ describe('orange HMR Test', () => {
   
   }
     it('login - success', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    cy.visit('/auth/login')
     cy.get(selectorlist.usernamefield).type(userData.userSuccess.username)
     cy.get(selectorlist.passwordfield).type(userData.userSuccess.password)
     cy.get(selectorlist.loginbutton).click()
@@ -20,7 +20,7 @@ describe('orange HMR Test', () => {
 
   })
   it ('login - failed', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    cy.visit('/auth/login')
     cy.get(selectorlist.usernamefield).type('Admin')
     cy.get(selectorlist.passwordfield).type('admin1234')
     cy.get(selectorlist.loginbutton).click()
